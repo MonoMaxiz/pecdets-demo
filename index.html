@@ -153,6 +153,7 @@ h3{font-size:1.0625rem;font-weight:600;line-height:1.3}
 .figure-wrap{display:grid;gap:16px;justify-items:center}
 .figure{width:min(100%,270px);height:auto;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);padding:14px 10px 6px}
 .figure .decor path,.figure .decor ellipse,.figure .decor circle{fill:var(--fig-decor)}
+.figure .anat{fill:none;stroke:var(--card);stroke-width:1.1;stroke-linecap:round;opacity:.75;pointer-events:none}
 .figure .zone path{fill:var(--fig);stroke:var(--card);stroke-width:1.2;stroke-linejoin:round;cursor:pointer;transition:fill .18s}
 .figure .zone:hover path{fill:var(--accent);opacity:.45}
 .figure .zone.is-on path{fill:var(--accent);opacity:1}
@@ -435,31 +436,67 @@ h3{font-size:1.0625rem;font-weight:600;line-height:1.3}
         <div class="figure-wrap">
           <svg class="figure" viewBox="0 0 240 440" fill="none" aria-hidden="true" focusable="false">
             <g class="decor">
-              <ellipse cx="120" cy="36" rx="20" ry="24"/>
-              <path d="M111 56Q120 63 129 56L131 76L109 76Z"/>
-              <path d="M98 408L92 422Q102 426 112 423L110 406Z"/>
+              <!-- Head & neck with jawline & trapezius -->
+              <path d="M120 14C107 14 99 24 99 37C99 48 106 59 120 61C134 59 141 48 141 37C141 24 133 14 120 14Z"/>
+              <path d="M110 57C115 61 125 61 130 57C131 66 135 72 142 76C128 80 112 80 98 76C105 72 109 66 110 57Z"/>
+              <!-- Feet -->
+              <path d="M98 403C96 410 92 416 90 421C94 425 104 425 110 422C111 416 110 409 109 403Z"/>
             </g>
             <g class="decor" transform="translate(240 0) scale(-1 1)">
-              <path d="M98 408L92 422Q102 426 112 423L110 406Z"/>
+              <path d="M98 403C96 410 92 416 90 421C94 425 104 425 110 422C111 416 110 409 109 403Z"/>
             </g>
-            <!-- Left side (clean anatomy seams) -->
-            <g class="zone" data-zone="shoulder"><path d="M108 76C92 78 78 84 72 98L64 148L82 152L96 114L108 76Z"/></g>
-            <g class="zone" data-zone="forearm"><path d="M64 148L57 202L74 205L82 152Z"/></g>
-            <g class="zone" data-zone="wrist"><path d="M57 202C53 216 54 228 61 235C67 240 73 233 74 221L74 205Z"/></g>
-            <g class="zone" data-zone="chest"><path d="M108 76Q120 82 132 76L144 114L140 156Q120 158 100 156L96 114Z"/></g>
-            <g class="zone" data-zone="ribs"><path d="M100 156L113 158L111 198L98 196Z"/></g>
-            <g class="zone" data-zone="belly"><path d="M113 158L127 158L129 198L124 224L116 224L111 198Z"/></g>
-            <g class="zone" data-zone="hip"><path d="M98 196L111 198L116 224L118 232L112 308L96 308C92 270 90 232 98 196Z"/></g>
-            <g class="zone" data-zone="shin"><path d="M96 308C93 340 94 375 98 408L110 406C113 375 114 342 112 308Z"/></g>
+
+            <!-- Left half (smooth Bezier human contour) -->
+            <g class="zone" data-zone="shoulder">
+              <path d="M98 76C83 78 72 86 68 100C64 114 63 130 61 146C67 148 74 148 80 146C83 132 86 118 90 107C93 96 96 86 98 76Z"/>
+            </g>
+            <g class="zone" data-zone="forearm">
+              <path d="M61 146C58 164 55 184 53 202C59 204 65 204 71 202C74 184 77 164 80 146C74 148 67 148 61 146Z"/>
+            </g>
+            <g class="zone" data-zone="wrist">
+              <path d="M53 202C51 209 48 216 48 223C48 232 53 239 59 239C63 239 66 234 67 227C68 231 70 232 72 229C73 224 72 213 71 202C65 204 59 204 53 202Z"/>
+            </g>
+            <g class="zone" data-zone="chest">
+              <path d="M98 76C112 80 128 80 142 76C146 90 149 102 150 112C146 126 144 140 142 154C128 157 112 157 98 154C96 140 94 126 90 112C91 102 94 90 98 76Z"/>
+            </g>
+            <g class="zone" data-zone="ribs">
+              <path d="M98 154C103 155 108 156 113 156C112 170 111 184 111 196C105 195 100 194 95 192C96 179 97 166 98 154Z"/>
+            </g>
+            <g class="zone" data-zone="belly">
+              <path d="M113 156C118 156 122 156 127 156C128 170 129 184 129 196C128 208 126 218 123 226C121 227 119 227 117 226C114 218 112 208 111 196C111 184 112 170 113 156Z"/>
+            </g>
+            <g class="zone" data-zone="hip">
+              <path d="M95 192C100 194 105 195 111 196C112 208 114 218 117 226C116 254 114 282 111 306C105 307 99 307 94 306C90 278 88 248 89 222C90 210 92 200 95 192Z"/>
+            </g>
+            <g class="zone" data-zone="shin">
+              <path d="M94 306C99 307 105 307 111 306C114 326 114 346 112 366C110 380 109 392 109 403C105 404 101 404 98 403C96 390 93 374 91 356C89 338 91 320 94 306Z"/>
+            </g>
+
             <!-- Right mirror -->
             <g transform="translate(240 0) scale(-1 1)">
-              <g class="zone" data-zone="shoulder"><path d="M108 76C92 78 78 84 72 98L64 148L82 152L96 114L108 76Z"/></g>
-              <g class="zone" data-zone="forearm"><path d="M64 148L57 202L74 205L82 152Z"/></g>
-              <g class="zone" data-zone="wrist"><path d="M57 202C53 216 54 228 61 235C67 240 73 233 74 221L74 205Z"/></g>
-              <g class="zone" data-zone="ribs"><path d="M100 156L113 158L111 198L98 196Z"/></g>
-              <g class="zone" data-zone="hip"><path d="M98 196L111 198L116 224L118 232L112 308L96 308C92 270 90 232 98 196Z"/></g>
-              <g class="zone" data-zone="shin"><path d="M96 308C93 340 94 375 98 408L110 406C113 375 114 342 112 308Z"/></g>
+              <g class="zone" data-zone="shoulder">
+                <path d="M98 76C83 78 72 86 68 100C64 114 63 130 61 146C67 148 74 148 80 146C83 132 86 118 90 107C93 96 96 86 98 76Z"/>
+              </g>
+              <g class="zone" data-zone="forearm">
+                <path d="M61 146C58 164 55 184 53 202C59 204 65 204 71 202C74 184 77 164 80 146C74 148 67 148 61 146Z"/>
+              </g>
+              <g class="zone" data-zone="wrist">
+                <path d="M53 202C51 209 48 216 48 223C48 232 53 239 59 239C63 239 66 234 67 227C68 231 70 232 72 229C73 224 72 213 71 202C65 204 59 204 53 202Z"/>
+              </g>
+              <g class="zone" data-zone="ribs">
+                <path d="M98 154C103 155 108 156 113 156C112 170 111 184 111 196C105 195 100 194 95 192C96 179 97 166 98 154Z"/>
+              </g>
+              <g class="zone" data-zone="hip">
+                <path d="M95 192C100 194 105 195 111 196C112 208 114 218 117 226C116 254 114 282 111 306C105 307 99 307 94 306C90 278 88 248 89 222C90 210 92 200 95 192Z"/>
+              </g>
+              <g class="zone" data-zone="shin">
+                <path d="M94 306C99 307 105 307 111 306C114 326 114 346 112 366C110 380 109 392 109 403C105 404 101 404 98 403C96 390 93 374 91 356C89 338 91 320 94 306Z"/>
+              </g>
             </g>
+
+            <!-- Subtle anatomical cues (collarbones & knees) -->
+            <path class="anat" d="M96 86C105 88 113 90 120 92C127 90 135 88 144 86"/>
+            <path class="anat" d="M98 302C101 305 105 305 108 302M132 302C135 305 139 305 142 302"/>
           </svg>
           <div class="zone-chips" role="group" aria-label="Место на теле">
             <button type="button" class="chip" data-group="zone" data-value="shoulder" aria-pressed="false">Плечо</button>
