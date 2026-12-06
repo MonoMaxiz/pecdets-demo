@@ -132,9 +132,9 @@ h3{font-size:1.0625rem;font-weight:600;line-height:1.3}
 .works{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,20px)}
 .work{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:border-color .2s,transform .2s}
 .work:hover{border-color:var(--accent);transform:translateY(-3px)}
-.work-art{aspect-ratio:5/6;display:grid;place-items:center;padding:8%;color:var(--text);transition:color .2s}
-.work:hover .work-art{color:var(--accent-strong)}
-.work-art svg{width:100%;height:100%}
+.work-art{aspect-ratio:5/6;overflow:hidden;background:var(--fig-decor)}
+.work-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.work:hover .work-art img{transform:scale(1.03)}
 .work figcaption{padding:14px 18px 18px;border-top:1px solid var(--line)}
 .work b{display:block;font-weight:600}
 .work small{display:block;color:var(--muted);font-size:.875rem;margin-top:2px}
@@ -371,7 +371,7 @@ h3{font-size:1.0625rem;font-weight:600;line-height:1.3}
       <div class="section-head">
         <p class="eyebrow">Портфолио</p>
         <h2 id="works-title">Работы</h2>
-        <p class="demo-note">Демо: вместо эскизов здесь встанут фотографии работ</p>
+        <p class="lead">Свежие и зажившие татуировки из канала <a href="https://t.me/pecdetstatts" target="_blank" rel="noopener" style="color:var(--accent)">@pecdetstatts</a>.</p>
       </div>
       <div class="filters" role="group" aria-label="Фильтр по стилю">
         <button type="button" class="chip" data-filter="all" aria-pressed="true">Все</button>
@@ -382,28 +382,28 @@ h3{font-size:1.0625rem;font-weight:600;line-height:1.3}
       </div>
       <div class="works" id="works-grid">
         <figure class="work" data-style="fine">
-          <div class="work-art"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#sk-sprig"/></svg></div>
-          <figcaption><b>Веточка</b><small>Тонкие линии · предплечье</small></figcaption>
+          <div class="work-art"><img src="assets/work1.jpg" alt="Зажившие тонкие линии" loading="lazy"></div>
+          <figcaption><b>Зажившая работа</b><small>Тонкие линии · фото после заживления</small></figcaption>
         </figure>
         <figure class="work" data-style="plush">
-          <div class="work-art"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#sk-bow"/></svg></div>
-          <figcaption><b>Бант</b><small>Плюш · предплечье</small></figcaption>
-        </figure>
-        <figure class="work" data-style="realism">
-          <div class="work-art"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#sk-rose"/></svg></div>
-          <figcaption><b>Роза</b><small>Реализм · плечо</small></figcaption>
-        </figure>
-        <figure class="work" data-style="fine">
-          <div class="work-art"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#sk-fly"/></svg></div>
-          <figcaption><b>Бабочка</b><small>Тонкие линии · лопатка</small></figcaption>
-        </figure>
-        <figure class="work" data-style="plush">
-          <div class="work-art"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#sk-cherry"/></svg></div>
-          <figcaption><b>Вишни</b><small>Плюш · запястье</small></figcaption>
+          <div class="work-art"><img src="assets/work2.jpg" alt="Плюшевые тату со стразами и звёздами" loading="lazy"></div>
+          <figcaption><b>Плюшики со стразами</b><small>Плюш · авторский эскиз</small></figcaption>
         </figure>
         <figure class="work" data-style="graphic">
-          <div class="work-art"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#sk-sparkle"/></svg></div>
-          <figcaption><b>Искры</b><small>Графика · рёбра</small></figcaption>
+          <div class="work-art"><img src="assets/work3.jpg" alt="Японская маска с пламенем" loading="lazy"></div>
+          <figcaption><b>Японская маска с пламенем</b><small>Графика · по авторскому эскизу</small></figcaption>
+        </figure>
+        <figure class="work" data-style="fine">
+          <div class="work-art"><img src="assets/work4.jpg" alt="Зажившая тату тонкими линиями" loading="lazy"></div>
+          <figcaption><b>Вайбовая зажившая</b><small>Тонкие линии · без коррекции</small></figcaption>
+        </figure>
+        <figure class="work" data-style="realism">
+          <div class="work-art"><img src="assets/work5.jpg" alt="Большой проект на спину и ногу" loading="lazy"></div>
+          <figcaption><b>Большой проект</b><small>Реализм и линии · спина / бедро</small></figcaption>
+        </figure>
+        <figure class="work" data-style="graphic">
+          <div class="work-art"><img src="assets/work6.jpg" alt="Солнышко с луной зажившая тату" loading="lazy"></div>
+          <figcaption><b>Солнышко и луна</b><small>Графика · зажившая работа</small></figcaption>
         </figure>
       </div>
     </div>
@@ -564,7 +564,7 @@ h3{font-size:1.0625rem;font-weight:600;line-height:1.3}
       <div>
         <p class="eyebrow">Контакты</p>
         <h2 id="contacts-title">Где найти</h2>
-        <p class="lead">Студия в Самаре, в центре. Точный адрес пришлю в Telegram после записи.</p>
+        <p class="lead">Самара, ул. Ленинградская, 77. Детали и вход уточню в Telegram после записи.</p>
         <p class="note">Иногда бываю в Москве — даты пишу в канале.</p>
       </div>
       <ul class="contact-list">
