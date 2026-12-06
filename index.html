@@ -152,8 +152,8 @@ h3{font-size:1.0625rem;font-weight:600;line-height:1.3}
 .request-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
 .figure-wrap{display:grid;gap:16px;justify-items:center}
 .figure{width:min(100%,270px);height:auto;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);padding:14px 10px 6px}
-.figure .decor path,.figure .decor ellipse{fill:var(--fig-decor)}
-.figure .zone path{fill:var(--fig);cursor:pointer;transition:fill .18s}
+.figure .decor path,.figure .decor ellipse,.figure .decor circle{fill:var(--fig-decor)}
+.figure .zone path{fill:var(--fig);stroke:var(--card);stroke-width:1.2;stroke-linejoin:round;cursor:pointer;transition:fill .18s}
 .figure .zone:hover path{fill:var(--accent);opacity:.45}
 .figure .zone.is-on path{fill:var(--accent);opacity:1}
 .zone-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
@@ -435,28 +435,28 @@ h3{font-size:1.0625rem;font-weight:600;line-height:1.3}
         <div class="figure-wrap">
           <svg class="figure" viewBox="0 0 240 440" fill="none" aria-hidden="true" focusable="false">
             <g class="decor">
-              <circle cx="120" cy="36" r="22"/>
+              <ellipse cx="120" cy="36" rx="20" ry="24"/>
               <path d="M111 56Q120 63 129 56L131 76L109 76Z"/>
               <path d="M98 408L92 422Q102 426 112 423L110 406Z"/>
             </g>
             <g class="decor" transform="translate(240 0) scale(-1 1)">
               <path d="M98 408L92 422Q102 426 112 423L110 406Z"/>
             </g>
-            <!-- Left side (normal human proportions: hands end mid-thigh ~y=235) -->
-            <g class="zone" data-zone="shoulder"><path d="M108 76C92 78 78 84 72 98L64 148L82 152L90 112C96 102 102 90 108 76Z"/></g>
+            <!-- Left side (clean anatomy seams) -->
+            <g class="zone" data-zone="shoulder"><path d="M108 76C92 78 78 84 72 98L64 148L82 152L96 114L108 76Z"/></g>
             <g class="zone" data-zone="forearm"><path d="M64 148L57 202L74 205L82 152Z"/></g>
             <g class="zone" data-zone="wrist"><path d="M57 202C53 216 54 228 61 235C67 240 73 233 74 221L74 205Z"/></g>
-            <g class="zone" data-zone="chest"><path d="M108 76Q120 84 132 76L144 114L140 156C128 160 112 160 100 156L96 114Z"/></g>
-            <g class="zone" data-zone="ribs"><path d="M100 156L113 160L111 198L98 196Z"/></g>
-            <g class="zone" data-zone="belly"><path d="M113 160L127 160L129 198L124 224L116 224L111 198Z"/></g>
+            <g class="zone" data-zone="chest"><path d="M108 76Q120 82 132 76L144 114L140 156Q120 158 100 156L96 114Z"/></g>
+            <g class="zone" data-zone="ribs"><path d="M100 156L113 158L111 198L98 196Z"/></g>
+            <g class="zone" data-zone="belly"><path d="M113 158L127 158L129 198L124 224L116 224L111 198Z"/></g>
             <g class="zone" data-zone="hip"><path d="M98 196L111 198L116 224L118 232L112 308L96 308C92 270 90 232 98 196Z"/></g>
             <g class="zone" data-zone="shin"><path d="M96 308C93 340 94 375 98 408L110 406C113 375 114 342 112 308Z"/></g>
             <!-- Right mirror -->
             <g transform="translate(240 0) scale(-1 1)">
-              <g class="zone" data-zone="shoulder"><path d="M108 76C92 78 78 84 72 98L64 148L82 152L90 112C96 102 102 90 108 76Z"/></g>
+              <g class="zone" data-zone="shoulder"><path d="M108 76C92 78 78 84 72 98L64 148L82 152L96 114L108 76Z"/></g>
               <g class="zone" data-zone="forearm"><path d="M64 148L57 202L74 205L82 152Z"/></g>
               <g class="zone" data-zone="wrist"><path d="M57 202C53 216 54 228 61 235C67 240 73 233 74 221L74 205Z"/></g>
-              <g class="zone" data-zone="ribs"><path d="M100 156L113 160L111 198L98 196Z"/></g>
+              <g class="zone" data-zone="ribs"><path d="M100 156L113 158L111 198L98 196Z"/></g>
               <g class="zone" data-zone="hip"><path d="M98 196L111 198L116 224L118 232L112 308L96 308C92 270 90 232 98 196Z"/></g>
               <g class="zone" data-zone="shin"><path d="M96 308C93 340 94 375 98 408L110 406C113 375 114 342 112 308Z"/></g>
             </g>
